@@ -1,6 +1,6 @@
 {
-  "version": 29,
-  "updated": "2026-11-20",
+  "version": 30,
+  "updated": "2026-12-09",
   "notes": "模型能力配置表，pattern 从上到下匹配，首个命中生效，最后一条 .* 兜底",
   "rules": [
     {
@@ -8,7 +8,7 @@
       "_source": "https://platform.claude.com/docs/en/build-with-claude/effort"
     },
     {
-      "pattern": "claude-opus-5[-.]5(?:-.*)?",
+      "pattern": "claude-opus-5[-.]5(?:-.*)?|(?:[^/:]+/)*~anthropic/claude-opus-latest",
       "name": "Claude Opus 5.5",
       "provider": "anthropic",
       "capabilities": {
@@ -93,7 +93,7 @@
       }
     },
     {
-      "pattern": "claude-sonnet-5[-.]5(?:-.*)?",
+      "pattern": "claude-sonnet-5[-.]5(?:-.*)?|(?:[^/:]+/)*~anthropic/claude-sonnet-latest",
       "name": "Claude Sonnet 5.5",
       "provider": "anthropic",
       "capabilities": {
@@ -181,7 +181,7 @@
       }
     },
     {
-      "pattern": "claude-fable-5[-.]2(?:-.*)?",
+      "pattern": "claude-fable-5[-.]2(?:-.*)?|(?:[^/:]+/)*~anthropic/claude-fable-latest",
       "name": "Claude Fable 5.2",
       "provider": "anthropic",
       "capabilities": {
@@ -628,7 +628,9 @@
         "effort_location": "output_config",
         "disallow_sampling_when_thinking": false,
         "response_field": "reasoning_content"
-      }
+      },
+      "_lifecycle": "Anthropic 已于 2026-11-23 标记弃用，计划 2027-01-22 停用。",
+      "_lifecycle_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
     },
     {
       "pattern": "claude-sonnet-4[-.]5.*",
@@ -656,10 +658,12 @@
         "effort_param_name": null,
         "disallow_sampling_when_thinking": false,
         "response_field": "reasoning_content"
-      }
+      },
+      "_lifecycle": "Anthropic 已于 2026-11-30 停用 Sonnet 4.5，推荐 Sonnet 5.5。",
+      "_lifecycle_source": "https://platform.claude.com/docs/en/release-notes/overview"
     },
     {
-      "pattern": "claude-haiku-5[-.]5(?:-.*)?",
+      "pattern": "claude-haiku-5[-.]5(?:-.*)?|(?:[^/:]+/)*~anthropic/claude-haiku-latest",
       "name": "Claude Haiku 5.5",
       "provider": "anthropic",
       "capabilities": {
@@ -785,7 +789,7 @@
       "_source": "https://developers.openai.com/api/docs/models"
     },
     {
-      "pattern": "gpt-6[.]2-astra",
+      "pattern": "gpt-6[.]2-astra|(?:[^/:]+/)*~openai/gpt-astra-latest",
       "name": "GPT-6.2 Astra",
       "provider": "openai",
       "capabilities": {
@@ -827,7 +831,7 @@
       "_comment": "DDchat 按官方迁移指南推荐的开始档位选择 medium。官方工具调用使用 Responses。"
     },
     {
-      "pattern": "gpt-6[.]2-sol",
+      "pattern": "gpt-6[.]2-sol|(?:[^/:]+/)*~openai/gpt-sol-latest",
       "name": "GPT-6.2 Sol",
       "provider": "openai",
       "capabilities": {
@@ -909,7 +913,7 @@
       }
     },
     {
-      "pattern": "gpt-6[.]1-terra(?:-\\d{4}-\\d{2}-\\d{2})?",
+      "pattern": "gpt-6[.]1-terra(?:-\\d{4}-\\d{2}-\\d{2})?|(?:[^/:]+/)*~openai/gpt-terra-latest",
       "name": "GPT-6.1 Terra",
       "provider": "openai",
       "capabilities": {
@@ -1065,7 +1069,7 @@
       "_comment": "默认 medium，可关闭思考。官方 Chat 仅 none 支持工具调用；思考与工具并用须选择 Responses（OpenAI 预设默认协议）。"
     },
     {
-      "pattern": "gpt-6-luna(?:-.*)?",
+      "pattern": "gpt-6-luna(?:-.*)?|(?:[^/:]+/)*~openai/gpt-luna-latest",
       "name": "GPT-6 Luna",
       "provider": "openai",
       "capabilities": {
@@ -1485,7 +1489,7 @@
       }
     },
     {
-      "pattern": "gpt-5\\.4-(?:mini|nano).*",
+      "pattern": "gpt-5\\.4-(?:mini|nano).*|(?:[^/:]+/)*~openai/gpt-mini-latest",
       "name": "GPT-5.4 Mini/Nano",
       "provider": "openai",
       "capabilities": {
@@ -2175,6 +2179,195 @@
       }
     },
     {
+      "pattern": "(?:[^/:]+/)*(?:(?:~deepseek/deepseek-flash-latest|openrouter/deepseek/deepseek-v4[.]1-flash(?:-1017)?)(?::tee)?|deepseek/deepseek-v4[.]1-flash-1017:tee)",
+      "name": "DeepSeek V4.1 Flash（OpenRouter）",
+      "provider": "deepseek",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1048576,
+        "max_output": 384000,
+        "max_context": 1048576
+      },
+      "efforts": [
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "effort_map": {
+          "minimal": "low",
+          "medium": "high",
+          "xhigh": "xhigh",
+          "ultra": "xhigh",
+          "max": "xhigh"
+        },
+        "disallow_sampling_when_thinking": true,
+        "min_top_p_when_thinking": 0.95,
+        "fixed_top_p_when_not_thinking": 1.0,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true
+      },
+      "_source": "https://openrouter.ai/~deepseek/deepseek-flash-latest",
+      "_comment": "此网关别名当前指向 V4.1 Flash 1017，使用客户端联网。"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*openrouter/deepseek/deepseek-v4-flash-vision-exp",
+      "name": "DeepSeek V4 Flash Vision Exp（OpenRouter）",
+      "provider": "deepseek",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1048576,
+        "max_output": 262144,
+        "max_context": 1048576
+      },
+      "efforts": [
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "effort_map": {
+          "minimal": "low",
+          "medium": "high",
+          "xhigh": "xhigh",
+          "ultra": "xhigh",
+          "max": "xhigh"
+        },
+        "disallow_sampling_when_thinking": true,
+        "min_top_p_when_thinking": 0.95,
+        "fixed_top_p_when_not_thinking": 1.0,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true
+      },
+      "_source": "https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp",
+      "_comment": "此网关仍提供独立视觉实验快照。模型接受图文，输出预算为 262144。"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*(?:openrouter/deepseek/deepseek-v4-flash(?:-0731)?|~deepseek/deepseek-v4-flash-latest)",
+      "name": "DeepSeek V4 Flash（OpenRouter）",
+      "provider": "deepseek",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1048576,
+        "max_output": 384000,
+        "max_context": 1048576
+      },
+      "efforts": [
+        "high",
+        "xhigh"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "effort_map": {
+          "minimal": "high",
+          "low": "high",
+          "medium": "high",
+          "max": "xhigh",
+          "ultra": "xhigh"
+        },
+        "disallow_sampling_when_thinking": true,
+        "min_top_p_when_thinking": 0.95,
+        "fixed_top_p_when_not_thinking": 1.0,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true
+      },
+      "_source": "https://openrouter.ai/deepseek/deepseek-v4-flash",
+      "_comment": "OpenRouter 的 0423 和 0731 均为纯文本。此规则匹配显式 OpenRouter 路由和该平台的浮动别名。"
+    },
+    {
+      "pattern": "deepseek-v4-flash-202605",
+      "name": "DeepSeek V4 Flash 0731（腾讯原厂直供）",
+      "provider": "deepseek",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": true,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 384000,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat",
+              "anthropic"
+            ],
+            "param": {
+              "type": "enabled"
+            },
+            "disable_param": {
+              "type": "disabled"
+            }
+          }
+        ],
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "effort_map": {
+          "minimal": "low",
+          "medium": "high",
+          "xhigh": "high",
+          "ultra": "max"
+        },
+        "disallow_sampling_when_thinking": true,
+        "min_top_p_when_thinking": 0.95,
+        "fixed_top_p_when_not_thinking": 1.0,
+        "omit_effort_when_disabled": true,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": false
+      },
+      "_source": "https://cloud.tencent.com/document/product/1823/132248",
+      "_comment": "腾讯原厂直供的固定调用 ID。Chat 使用 thinking.type 和 low/high/max。Responses 及 Messages 使用标准 web_search。"
+    },
+    {
       "pattern": "deepseek-flash(?:-.*)?|deepseek-v4[.-]1-flash(?:-.*)?|deepseek-v4-flash|deepseek-v4-flash-vision-exp.*",
       "name": "DeepSeek V4.1 Flash",
       "provider": "deepseek",
@@ -2231,6 +2424,108 @@
       "_source": "https://api-docs.deepseek.com/quick_start/pricing/",
       "_comment": "2026-11-13：官方 Flash 开放 deepseek_web_search 与 deepseek_read_url，支持普通搜索和深度思考搜索；旧 web_search 仍被忽略，不能混用。DDchat 原生搜索按端点确认能力，第三方网关需手动确认。推荐 ID 为 deepseek-flash；旧 deepseek-v4-flash / deepseek-v4-flash-vision-exp 路由到 V4.1-Flash-1017。见 https://api-docs.deepseek.com/zh-cn/guides/web_tools/。",
       "_native_search_client_compatibility": "Native tools are deepseek_web_search and deepseek_read_url. DDchat 2.11+ enables them through its client fallback. The optional native_web_search flag is omitted so older clients do not send unsupported generic web_search tools."
+    },
+    {
+      "pattern": "(?:[^/:]+/)*(?:~deepseek/deepseek-pro-latest|openrouter/deepseek/deepseek-v4-pro(?:-0813)?)",
+      "name": "DeepSeek V4 Pro（OpenRouter）",
+      "provider": "deepseek",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1048576,
+        "max_output": 393216,
+        "max_context": 1048576
+      },
+      "efforts": [
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "effort_map": {
+          "minimal": "low",
+          "medium": "high",
+          "xhigh": "xhigh",
+          "ultra": "xhigh",
+          "max": "xhigh"
+        },
+        "disallow_sampling_when_thinking": true,
+        "min_top_p_when_thinking": 0.95,
+        "fixed_top_p_when_not_thinking": 1.0,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true
+      },
+      "_source": "https://openrouter.ai/~deepseek/deepseek-pro-latest",
+      "_comment": "已核对当前目标 V4 Pro 0813。网关与 DeepSeek 直连的服务端联网授权独立。"
+    },
+    {
+      "pattern": "deepseek-v4-pro-202606",
+      "name": "DeepSeek V4 Pro 0813（腾讯原厂直供）",
+      "provider": "deepseek",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": true,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 384000,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat",
+              "anthropic"
+            ],
+            "param": {
+              "type": "enabled"
+            },
+            "disable_param": {
+              "type": "disabled"
+            }
+          }
+        ],
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "effort_map": {
+          "minimal": "low",
+          "medium": "high",
+          "xhigh": "high",
+          "ultra": "max"
+        },
+        "disallow_sampling_when_thinking": true,
+        "min_top_p_when_thinking": 0.95,
+        "fixed_top_p_when_not_thinking": 1.0,
+        "omit_effort_when_disabled": true,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": false
+      },
+      "_source": "https://cloud.tencent.com/document/product/1823/132248",
+      "_comment": "腾讯原厂直供的固定调用 ID。Chat 使用 thinking.type 和 low/high/max。Responses 及 Messages 使用标准 web_search。"
     },
     {
       "pattern": "deepseek-v4-pro(?:-.*)?",
@@ -2414,6 +2709,108 @@
         "budget_param_name": "thinking_budget",
         "response_field": "reasoning_content"
       }
+    },
+    {
+      "pattern": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "provider": "qwen",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": true,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 983000,
+        "max_output": 131072,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat"
+            ],
+            "param": {
+              "enable_thinking": true,
+              "preserve_thinking": true
+            },
+            "disable_param": {
+              "enable_thinking": false
+            },
+            "param_location": "top_level"
+          },
+          {
+            "formats": [
+              "anthropic"
+            ],
+            "param": {
+              "type": "enabled"
+            },
+            "disable_param": {
+              "type": "disabled"
+            }
+          }
+        ],
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "effort_map": {
+          "minimal": "low",
+          "medium": "high",
+          "max": "xhigh"
+        },
+        "disallow_sampling_when_thinking": false,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true,
+        "omit_effort_when_disabled": true
+      },
+      "_source": "https://help.aliyun.com/zh/model-studio/qwen4-35b-a3b",
+      "_comment": "直供可关闭思考，默认 high，可选 low、high、xhigh。两个模式共用较小的输出上限 131072；共享窗口为 1000000。"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*qwen/qwen4-35b-a3b(?::tee)?",
+      "name": "Qwen4 35B A3B（OpenRouter）",
+      "provider": "qwen",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1048576,
+        "max_output": 65536,
+        "max_context": 1048576
+      },
+      "efforts": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "response_field": "reasoning_content",
+        "default_enabled": true
+      },
+      "_source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "_comment": "网关公布 1048576 窗口和 65536 单次输出。用标准 reasoning_effort 选择档位。"
     },
     {
       "pattern": "qwen4-max-preview",
@@ -3244,6 +3641,65 @@
       "_source": "https://platform.kimi.ai/docs/api/models-overview"
     },
     {
+      "pattern": "kimi-k3[.]1-pro-prime",
+      "name": "Kimi K3.1 Pro Prime（百炼）",
+      "provider": "kimi",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "structured_output": true,
+        "native_web_search": false
+      },
+      "context": {
+        "max_input": 1048576,
+        "max_output": 1048576,
+        "max_context": 1048576
+      },
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default_effort": "max",
+      "thinking_config": {
+        "param": null,
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "disallow_sampling_when_thinking": true,
+        "disallow_sampling_always": true,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true,
+        "omit_effort_when_disabled": true,
+        "request_extensions": [
+          {
+            "formats": [
+              "chat"
+            ],
+            "param_location": "top_level",
+            "param": {
+              "enable_thinking": true
+            },
+            "disable_param": {
+              "enable_thinking": false
+            }
+          }
+        ],
+        "effort_map": {
+          "minimal": "low",
+          "ultra": "max",
+          "xhigh": "max"
+        }
+      },
+      "_source": "https://help.aliyun.com/zh/model-studio/kimi-api",
+      "_comment": "Prime 使用百炼部署的 K3.1 Pro 参数。思考默认 max，可关闭，开启时支持 low、medium、high、max。"
+    },
+    {
       "pattern": "kimi-k3[.]1-pro-highspeed",
       "name": "Kimi K3.1 Pro Highspeed",
       "provider": "kimi",
@@ -3281,7 +3737,7 @@
       "_comment": "K3.1 Pro 与 Highspeed 共用参数约束。始终思考，low/high/max，默认 max；不发送 thinking 或固定采样参数，续传 reasoning_content。官方 max_completion_tokens 默认 131072、最高 1048576；1M 共享窗口保守按 1000000 预算并为输入预留空间。原生搜索暂不启用。"
     },
     {
-      "pattern": "kimi-k3[.]1-pro",
+      "pattern": "kimi-k3[.]1-pro|kimi-k3-1-pro-261024|(?:[^/:]+/)*~moonshotai/kimi-pro-latest",
       "name": "Kimi K3.1 Pro",
       "provider": "kimi",
       "capabilities": {
@@ -3318,7 +3774,7 @@
       "_comment": "K3.1 Pro 与 Highspeed 共用参数约束。始终思考，low/high/max，默认 max；不发送 thinking 或固定采样参数，续传 reasoning_content。官方 max_completion_tokens 默认 131072、最高 1048576；1M 共享窗口保守按 1000000 预算并为输入预留空间。原生搜索暂不启用。"
     },
     {
-      "pattern": "kimi-k3.*",
+      "pattern": "kimi-k3.*|(?:[^/:]+/)*~moonshotai/kimi-latest",
       "name": "Kimi K3",
       "provider": "kimi",
       "capabilities": {
@@ -3375,7 +3831,9 @@
         "response_field": "reasoning_content",
         "default_enabled": true,
         "preserve_reasoning_content": true
-      }
+      },
+      "_lifecycle": "2026-11-01 前注册的 Kimi 账户可继续使用，官方预计 2026 年 12 月下旬弃用。",
+      "_lifecycle_source": "https://platform.kimi.ai/docs/models"
     },
     {
       "pattern": "kimi-k2\\.6.*",
@@ -3414,7 +3872,9 @@
         "disallow_sampling_always": true,
         "response_field": "reasoning_content",
         "default_enabled": true
-      }
+      },
+      "_lifecycle": "2026-11-01 前注册的 Kimi 账户可继续使用，官方预计 2026 年 12 月下旬弃用。",
+      "_lifecycle_source": "https://platform.kimi.ai/docs/models"
     },
     {
       "pattern": "kimi-k2\\.5.*",
@@ -3453,7 +3913,9 @@
         "disallow_sampling_always": true,
         "response_field": "reasoning_content",
         "default_enabled": true
-      }
+      },
+      "_lifecycle": "Kimi 官方已将 K2.5 标记为弃用。",
+      "_lifecycle_source": "https://platform.kimi.ai/docs/models"
     },
     {
       "pattern": "kimi-k2-thinking.*",
@@ -3603,6 +4065,58 @@
       "_source": "https://autoclaw.z.ai/blog/model/glm-5.3-flash/"
     },
     {
+      "pattern": "glm-5[.]4|glm-5-4-261123|(?:[^/:]+/)*~z-ai/glm-latest",
+      "name": "GLM-5.4",
+      "provider": "zhipu",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": true,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "structured_output": true,
+        "native_web_search": false
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 128000,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_effort": "max",
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat",
+              "anthropic"
+            ],
+            "param": {
+              "type": "enabled"
+            }
+          }
+        ],
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "disallow_sampling_when_thinking": false,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true,
+        "effort_map": {
+          "minimal": "low",
+          "medium": "high",
+          "xhigh": "max",
+          "ultra": "max"
+        }
+      },
+      "_source": "https://docs.z.ai/guides/llm/glm-5.4",
+      "_comment": "直供只接受开启思考，默认 max。保留多轮工具调用的思考内容；方舟使用 glm-5-4-261123。"
+    },
+    {
       "pattern": "glm-5[-.]3-flashx-legal",
       "name": "GLM-5.3 FlashX Legal",
       "provider": "zhipu",
@@ -3692,7 +4206,7 @@
       "_source": "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash"
     },
     {
-      "pattern": "glm-5[-.]3-flash(?:-.*)?|ox-alpha",
+      "pattern": "glm-5[-.]3-flash(?:-.*)?|ox-alpha|(?:[^/:]+/)*~z-ai/glm-flash-latest(?::tee)?",
       "name": "GLM-5.3 Flash",
       "provider": "zhipu",
       "capabilities": {
@@ -4213,7 +4727,9 @@
         ]
       },
       "_source": "https://cloud.tencent.com/document/product/1823/131208",
-      "_comment": "2026-11-16 核对：Chat 关闭思考必须用 no_think，仅作用于 Chat；Responses 保留 none，Messages 沿用 adaptive/disabled。Preview 将于 2026-12-07 下线，保留历史匹配，不继承正式版视觉和联网。"
+      "_comment": "历史 Preview。Chat 关闭思考用 no_think；该型号只支持文本。",
+      "_lifecycle": "腾讯直连已于 2026-12-07 下线，推荐 hy4；该 ID 保留历史能力。",
+      "_lifecycle_source": "https://cloud.tencent.com/document/product/1823/130051"
     },
     {
       "pattern": "hy3",
@@ -4319,6 +4835,27 @@
       }
     },
     {
+      "pattern": "hy-role|hunyuan-role-latest",
+      "name": "腾讯混元 Hy-Role",
+      "provider": "hunyuan",
+      "capabilities": {
+        "thinking": false,
+        "vision": false,
+        "audio": false,
+        "function_calling": false,
+        "native_web_search": false,
+        "structured_output": false
+      },
+      "context": {
+        "max_input": 28000,
+        "max_output": 4000,
+        "max_context": 32000
+      },
+      "efforts": [],
+      "_source": "https://cloud.tencent.com/document/product/1823/132252",
+      "_comment": "腾讯的文本角色对话模型。按 32K 窗口、28K 输入、4K 输出保守取值。"
+    },
+    {
       "pattern": "hunyuan-2.*instruct.*|hunyuan-pro.*|hunyuan-standard.*|hunyuan-lite.*",
       "name": "腾讯混元通用系列",
       "provider": "hunyuan",
@@ -4339,6 +4876,57 @@
     {
       "_comment": "======== 阶跃星辰 Step ========",
       "_source": "https://platform.stepfun.com/docs/zh/guides/models/step-3.7-flash"
+    },
+    {
+      "pattern": "step-5",
+      "name": "Step 5",
+      "provider": "stepfun",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": true,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 64000,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_effort": "medium",
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat"
+            ],
+            "param": {
+              "reasoning_format": "deepseek-style"
+            },
+            "param_location": "top_level"
+          }
+        ],
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "disallow_sampling_when_thinking": false,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "effort_map": {
+          "minimal": "low",
+          "ultra": "max"
+        }
+      },
+      "_source": "https://platform.stepfun.com/docs/zh/guides/models/step-5",
+      "_comment": "正式版增加 xhigh、max 两档。Chat、Messages、Responses 分别使用 reasoning_effort、output_config.effort、reasoning.effort。"
     },
     {
       "pattern": "step-5-preview(?:-.*)?",
@@ -4664,6 +5252,50 @@
       "_comment": "默认开启思考，可关闭，无独立推理档位。官方联网插件为 Chat 专有；DDchat 原生联网使用 Responses/Anthropic，故此标记保持 false，不代表模型不支持官方 Chat 联网插件。"
     },
     {
+      "pattern": "(?:[^/:]+/)*xiaomi/mimo-v2[.]6-flash-mopd",
+      "name": "MiMo V2.6 Flash MOPD（OpenRouter）",
+      "provider": "mimo",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": true,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": false
+      },
+      "context": {
+        "max_input": 1048576,
+        "max_output": 32768,
+        "max_context": 1048576
+      },
+      "efforts": [],
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat"
+            ],
+            "param_location": "top_level",
+            "param": {
+              "reasoning": {
+                "enabled": true
+              }
+            },
+            "disable_param": {
+              "reasoning": {
+                "effort": "none"
+              }
+            }
+          }
+        ],
+        "default_enabled": true,
+        "response_field": "reasoning_content"
+      },
+      "_source": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd",
+      "_comment": "网关部署的 MOPD 检查点支持图像和音频，单次输出 32768。"
+    },
+    {
       "pattern": "mimo-v2\\.6-flash(?:-.*)?",
       "name": "MiMo V2.6 Flash",
       "provider": "mimo",
@@ -4861,6 +5493,117 @@
     {
       "_comment": "======== MiniMax ========",
       "_source": "https://platform.minimax.io/docs/api-reference/text-chat-openai"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*MiniMax/MiniMax-M4",
+      "name": "MiniMax M4（网关）",
+      "provider": "minimax",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": true,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "structured_output": true,
+        "native_web_search": false
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 262144,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_effort": "max",
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "anthropic"
+            ],
+            "param": {
+              "type": "adaptive"
+            }
+          }
+        ],
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "disallow_sampling_when_thinking": false,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true,
+        "effort_map": {
+          "minimal": "low",
+          "ultra": "max"
+        }
+      },
+      "_source": "https://help.aliyun.com/zh/model-studio/minimax",
+      "_comment": "百炼和 OpenRouter 的同名路由支持 response_format。按直供较小的 262144 输出上限预算。"
+    },
+    {
+      "pattern": "minimax-m4",
+      "name": "MiniMax M4",
+      "provider": "minimax",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": true,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "structured_output": false,
+        "native_web_search": false
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 262144,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_effort": "max",
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat",
+              "anthropic"
+            ],
+            "param": {
+              "type": "adaptive"
+            }
+          },
+          {
+            "formats": [
+              "chat"
+            ],
+            "request_params": {
+              "reasoning_split": true
+            }
+          }
+        ],
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "disallow_sampling_when_thinking": false,
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "preserve_reasoning_content": true,
+        "effort_map": {
+          "minimal": "low",
+          "ultra": "max"
+        }
+      },
+      "_source": "https://platform.minimax.io/docs/api-reference/text-chat-openai",
+      "_comment": "默认 max，不能关闭思考。Chat 使用 reasoning_split，Messages 使用 output_config.effort。直供推荐 131072，单次硬上限 262144。"
     },
     {
       "pattern": "(?:minimax/)?minimax-m3[.]1-flash-preview(?:-.*)?",
@@ -5252,7 +5995,7 @@
       }
     },
     {
-      "pattern": "grok-4\\.7(?:-.*)?",
+      "pattern": "grok-4\\.7(?:-.*)?|(?:[^/:]+/)*~x-ai/grok-latest",
       "name": "Grok 4.7",
       "provider": "xai",
       "capabilities": {
@@ -5392,7 +6135,9 @@
         "disallow_sampling_when_thinking": true,
         "response_field": "reasoning_content",
         "default_enabled": true
-      }
+      },
+      "_lifecycle": "xAI 的 grok-build-0.1 已于 2026-11-19 下线。",
+      "_lifecycle_source": "https://docs.grok.com/developers/release-notes"
     },
     {
       "pattern": "grok-4(?:-1)?-fast-non-reasoning.*",
@@ -5508,6 +6253,27 @@
     {
       "_comment": "======== Mistral ========",
       "_source": "https://docs.mistral.ai/studio/conversations/reasoning"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*mistralai/pixtral-large-2502",
+      "name": "Pixtral Large 2502（OpenRouter）",
+      "provider": "mistral",
+      "capabilities": {
+        "thinking": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": false,
+        "native_web_search": false,
+        "structured_output": false
+      },
+      "context": {
+        "max_input": 128000,
+        "max_output": 102400,
+        "max_context": 128000
+      },
+      "efforts": [],
+      "_source": "https://openrouter.ai/api/v1/models/mistralai/pixtral-large-2502/endpoints",
+      "_comment": "图文输入。此路由支持采样和文本生成，端点参数列表未声明工具或结构化输出。"
     },
     {
       "pattern": "magistral.*",
@@ -5636,7 +6402,7 @@
       "_source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash"
     },
     {
-      "pattern": "gemini-4-neon",
+      "pattern": "gemini-4-neon|(?:[^/:]+/)*~google/gemini-neon-latest",
       "name": "Gemini 4 Neon",
       "provider": "google",
       "capabilities": {
@@ -5671,7 +6437,7 @@
       "_comment": "普通同步请求最多输出 65536，包含思考。Google Search grounding 可在 Google 原生 API 使用，DDchat 的 Google 预设使用 Chat 兼容接口。"
     },
     {
-      "pattern": "gemini-4-carbon",
+      "pattern": "gemini-4-carbon|(?:[^/:]+/)*~google/gemini-(?:carbon|pro)-latest",
       "name": "Gemini 4 Carbon",
       "provider": "google",
       "capabilities": {
@@ -5707,7 +6473,7 @@
       "_comment": "2026-11-10 发布；low/medium/high，默认 medium。 始终思考，不发送 sampling；输入与输出共用 1048576，普通同步输出 65536。长输出需后台 long decode，当前不启用。精确匹配以排除媒体及未知型号。"
     },
     {
-      "pattern": "gemini-4-hydrogen",
+      "pattern": "gemini-4-hydrogen|(?:[^/:]+/)*~google/gemini-(?:hydrogen|flash)-latest",
       "name": "Gemini 4 Hydrogen",
       "provider": "google",
       "capabilities": {
@@ -5777,7 +6543,9 @@
         "default_enabled": true
       },
       "_source": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
-      "_comment": "2026-10-13 发布。输入与输出共享 1048576 窗口；普通同步请求最大输出 65536，不启用需要后台长生成协议的 1M 输出。OpenAI 兼容接口支持 reasoning_effort low/medium/high，默认 medium；不发送 sampling。精确匹配，避免未来媒体型号继承聊天能力。"
+      "_comment": "2026-10-13 发布。输入与输出共享 1048576 窗口；普通同步请求最大输出 65536，不启用需要后台长生成协议的 1M 输出。OpenAI 兼容接口支持 reasoning_effort low/medium/high，默认 medium；不发送 sampling。精确匹配，避免未来媒体型号继承聊天能力。",
+      "_lifecycle": "Google 计划从 2026-12-15 起将该 ID 转到 Gemini 4 Carbon。",
+      "_lifecycle_source": "https://aistudio.google.com/docs/changelog#12-01-2026"
     },
     {
       "pattern": "gemini-3\\.8-flash(?!.*-(?:live|tts|image)(?:[-:]|$)).*",
@@ -5794,7 +6562,8 @@
       },
       "context": {
         "max_input": 1048576,
-        "max_output": 65536
+        "max_output": 65536,
+        "max_context": 1048576
       },
       "efforts": [
         "low",
@@ -5810,7 +6579,8 @@
         "disallow_sampling_always": true,
         "response_field": "reasoning_content",
         "default_enabled": true
-      }
+      },
+      "_source": "https://aistudio.google.com/docs/models/gemini-3.8-flash"
     },
     {
       "pattern": "gemini-3\\.7-flash.*",
@@ -5927,8 +6697,9 @@
         "structured_output": true
       },
       "context": {
-        "max_input": 1000000,
-        "max_output": 65536
+        "max_input": 1048576,
+        "max_output": 65536,
+        "max_context": 1048576
       },
       "efforts": [
         "minimal",
@@ -5945,7 +6716,8 @@
         "disallow_sampling_always": true,
         "response_field": "reasoning_content",
         "default_enabled": true
-      }
+      },
+      "_source": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
     },
     {
       "pattern": "gemini-3\\.1-pro.*",
@@ -6046,7 +6818,7 @@
       }
     },
     {
-      "pattern": "gemini-2\\.5-pro.*",
+      "pattern": "gemini-2\\.5-pro(?!.*-(?:live|tts|image|audio)(?:[-:]|$)).*",
       "name": "Gemini 2.5 Pro",
       "provider": "google",
       "capabilities": {
@@ -6078,7 +6850,7 @@
       }
     },
     {
-      "pattern": "gemini-2\\.5-flash-lite.*",
+      "pattern": "gemini-2\\.5-flash-lite(?!.*-(?:live|tts|image|audio)(?:[-:]|$)).*",
       "name": "Gemini 2.5 Flash-Lite",
       "provider": "google",
       "capabilities": {
@@ -6117,7 +6889,7 @@
       }
     },
     {
-      "pattern": "gemini-2\\.5-flash.*",
+      "pattern": "gemini-2\\.5-flash(?!.*-(?:live|tts|image|audio)(?:[-:]|$)).*",
       "name": "Gemini 2.5 Flash",
       "provider": "google",
       "capabilities": {
@@ -6212,7 +6984,7 @@
         "response_field": "reasoning_content"
       },
       "_source": "https://cloud.baidu.com/doc/qianfan-api/s/wmwbl48n4",
-      "_comment": "思考固定 high，API 不支持调档。千帆目录列出最高 1M 输出，DDchat 采用产品公布的默认 64K 作为单次预算。"
+      "_comment": "共用 ID 沿用 v29 的请求格式，由服务端使用默认思考设置。千帆 Chat 接口另有思考开关和 low、medium、high 三档。"
     },
     {
       "pattern": "ernie-light-dt-1[.]0",
@@ -6264,6 +7036,136 @@
     },
     {
       "_comment": "======== 蚂蚁百灵 Ling ========"
+    },
+    {
+      "pattern": "ling-3[.]2-air",
+      "name": "Ling 3.2 Air",
+      "provider": "ant",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 32000,
+        "max_context": 1000000
+      },
+      "efforts": [],
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat",
+              "messages"
+            ],
+            "param_location": "thinking",
+            "param": {
+              "type": "enabled"
+            },
+            "disable_param": {
+              "type": "disabled"
+            }
+          }
+        ],
+        "disallow_sampling_when_thinking": false,
+        "default_enabled": true,
+        "response_field": "reasoning_content"
+      },
+      "_source": "https://developer.ant-ling.com/zh-CN/docs/api-reference/",
+      "_comment": "百灵直供提供 1M 窗口；单次输出沿用 Messages 文档的默认预算 32000。"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*inclusionai/ling-3[.]2-air",
+      "name": "Ling 3.2 Air（OpenRouter）",
+      "provider": "ant",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 262144,
+        "max_output": 32768,
+        "max_context": 262144
+      },
+      "efforts": [],
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat"
+            ],
+            "param_location": "top_level",
+            "param": {
+              "reasoning": {
+                "enabled": true
+              }
+            },
+            "disable_param": {
+              "reasoning": {
+                "effort": "none"
+              }
+            }
+          }
+        ],
+        "default_enabled": true,
+        "response_field": "reasoning_content"
+      },
+      "_source": "https://openrouter.ai/inclusionai/ling-3.2-air",
+      "_comment": "该公开路由公布 262144 窗口、32768 输出。Chat 使用 OpenRouter 的 reasoning 对象。"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*inclusionai/lingsante-3[.]1-air-vl",
+      "name": "LingSante 3.1 Air VL（OpenRouter）",
+      "provider": "ant",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 131072,
+        "max_output": 32768,
+        "max_context": 131072
+      },
+      "efforts": [],
+      "thinking_config": {
+        "request_extensions": [
+          {
+            "formats": [
+              "chat"
+            ],
+            "param_location": "top_level",
+            "param": {
+              "reasoning": {
+                "enabled": true
+              }
+            },
+            "disable_param": {
+              "reasoning": {
+                "effort": "none"
+              }
+            }
+          }
+        ],
+        "default_enabled": true,
+        "response_field": "reasoning_content"
+      },
+      "_source": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl",
+      "_comment": "该路由的文本和图像输入共用 131072 窗口，最多输出 32768。上游权重通过长上下文部署可达 256K。"
     },
     {
       "pattern": "ling-3[.]2-flash",
@@ -6350,6 +7252,333 @@
       },
       "_source": "https://help.aliyun.com/en/model-studio/antdigital",
       "_comment": "2026-10-29 百炼北京区上架，使用已开通的 antdigital/Ling-3.1-flash 与对应工作空间 OpenAI 兼容地址。仅文本；默认思考，Chat 通过 enable_thinking 开关，无 reasoning_effort/thinking_budget。结构化输出仅 json_object，不支持 json_schema。preserve_thinking 仅 Chat 开启时发送。规格见 https://help.aliyun.com/en/model-studio/ling-3-1-flash-by-antdigital；其他协议仅沿用网关通用映射，未确认厂商直连支持。"
+    },
+    {
+      "_comment": "======== Amazon Ergo ========"
+    },
+    {
+      "pattern": "ergo-1[.]0|(?:[^/:]+/)*amazon/ergo-1[.]0:tee",
+      "name": "Amazon Ergo 1.0",
+      "provider": "amazon",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": true,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 131072,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_effort": "medium",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "effort_map": {
+          "minimal": "low",
+          "ultra": "max"
+        }
+      },
+      "_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "_comment": "Bedrock 的 OpenAI 兼容接口支持 Chat 和 Responses。推理始终开启，客户端初始 medium，使用客户端联网。"
+    },
+    {
+      "pattern": "(?:(?:us|global)[.])?amazon[.]ergo-1[.]0",
+      "name": "Amazon Ergo 1.0（Bedrock）",
+      "provider": "amazon",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": true,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": true,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1000000,
+        "max_output": 131072,
+        "max_context": 1000000
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_effort": "medium",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "effort_map": {
+          "minimal": "low",
+          "ultra": "max"
+        }
+      },
+      "_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.html",
+      "_comment": "Bedrock 的美国商业区域通过 Responses 和跨区域推理配置支持原生 web_search。"
+    },
+    {
+      "_comment": "======== 天翼星辰 ========"
+    },
+    {
+      "pattern": "xing4[.]1-preview",
+      "name": "星辰 Xing4.1 Preview",
+      "provider": "teleai",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 917504,
+        "max_output": 131072,
+        "max_context": 1048576
+      },
+      "efforts": [],
+      "thinking_config": {
+        "default_enabled": true,
+        "response_field": "reasoning_content",
+        "request_extensions": [
+          {
+            "formats": [
+              "chat"
+            ],
+            "param_location": "top_level",
+            "param": {
+              "enable_thinking": true
+            },
+            "disable_param": {
+              "enable_thinking": false
+            }
+          },
+          {
+            "formats": [
+              "anthropic"
+            ],
+            "param": {
+              "type": "enabled"
+            },
+            "disable_param": {
+              "type": "disabled"
+            }
+          }
+        ]
+      },
+      "_source": "https://help.aliyun.com/zh/model-studio/xing",
+      "_comment": "文本模型。Chat 默认思考，可通过 enable_thinking 关闭。百炼给出共享窗口 1048576、输入 917504、输出 131072。"
+    },
+    {
+      "_comment": "======== Upstage Solar ========"
+    },
+    {
+      "pattern": "solar-pro-?4(?:-260806)?(?:-contributor)?",
+      "name": "Solar Pro 4",
+      "provider": "upstage",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 524288,
+        "max_output": 131072,
+        "max_context": 524288
+      },
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_effort": "none",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "response_field": "reasoning_content",
+        "default_enabled": false
+      },
+      "_source": "https://console.upstage.ai/docs/capabilities/generate/reasoning",
+      "_comment": "默认关闭，none 和 minimal 都关闭思考。开启从 low 起；Chat 和 Responses 均使用标准思考强度字段。"
+    },
+    {
+      "pattern": "solar-mini-4-5(?:-261203)?",
+      "name": "Solar Mini 4.5",
+      "provider": "upstage",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 524288,
+        "max_output": 131072,
+        "max_context": 524288
+      },
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_effort": "none",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "response_field": "reasoning_content",
+        "default_enabled": false
+      },
+      "_source": "https://console.upstage.ai/docs/capabilities/generate/reasoning",
+      "_comment": "默认关闭，none 和 minimal 都关闭思考。开启从 low 起；Chat 和 Responses 均使用标准思考强度字段。"
+    },
+    {
+      "_comment": "======== Thinking Machines Inkling ========"
+    },
+    {
+      "pattern": "inkling-2-mini|(?:[^/:]+/)*thinkingmachines/inkling-2-mini:tee",
+      "name": "Inkling 2 Mini",
+      "provider": "thinkingmachines",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 1048576,
+        "max_output": 65536,
+        "max_context": 1048576
+      },
+      "efforts": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "default_effort": "high",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "effort_map": {
+          "max": "xhigh",
+          "ultra": "xhigh"
+        }
+      },
+      "_source": "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/",
+      "_comment": "图文输入、文本输出。采用兼容接口的六个预设，默认 high；单次输出预算取公开网关的 65536。"
+    },
+    {
+      "_comment": "======== Recursive Flint ========"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*recursive/flint-v1[.]1|(?:[^/:]+/)*~recursive/flint-latest",
+      "name": "Flint 1.1（OpenRouter）",
+      "provider": "recursive",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": true,
+        "vision": false,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": false
+      },
+      "context": {
+        "max_input": 262144,
+        "max_output": 235929,
+        "max_context": 262144
+      },
+      "efforts": [],
+      "thinking_config": {
+        "default_enabled": true,
+        "response_field": "reasoning_content",
+        "preserve_reasoning_content": true,
+        "disallow_sampling_when_thinking": false
+      },
+      "_source": "https://openrouter.ai/api/v1/models/recursive/flint-v1.1:free/endpoints",
+      "_comment": "保留多轮工具的思考内容。官方模板由模型决定是否生成思考段，未公布可请求的强度档位；235929 为当前网关输出预算。"
+    },
+    {
+      "_comment": "======== RadixArk DaisyRose ========"
+    },
+    {
+      "pattern": "(?:[^/:]+/)*radixark/daisyrose-27b",
+      "name": "DaisyRose 27B（OpenRouter）",
+      "provider": "radixark",
+      "capabilities": {
+        "thinking": true,
+        "thinking_always_on": false,
+        "vision": true,
+        "audio": false,
+        "function_calling": true,
+        "native_web_search": false,
+        "structured_output": true
+      },
+      "context": {
+        "max_input": 262144,
+        "max_output": 235929,
+        "max_context": 262144
+      },
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "default_effort": "xhigh",
+      "thinking_config": {
+        "effort_param_name": "reasoning_effort",
+        "effort_location": "top_level",
+        "response_field": "reasoning_content",
+        "default_enabled": true,
+        "effort_map": {
+          "minimal": "low",
+          "high": "xhigh",
+          "max": "xhigh",
+          "ultra": "xhigh"
+        }
+      },
+      "_source": "https://huggingface.co/RadixArk/DaisyRose-27B/blob/main/chat_template.jinja",
+      "_comment": "该检查点默认 xhigh，开启时仅接受 low、medium、xhigh。网关公布 262144 窗口、235929 输出。"
     },
     {
       "_comment": "======== 兜底规则 ========"
